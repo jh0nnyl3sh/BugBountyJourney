@@ -12,7 +12,7 @@
 
 > Commit geçmişinden üretilen anlık aktivite haritası (periyodik tazelenir).
 
-**Başlangıç:** 06.10.2026 · **Gün:** 52. · **Aktif gün:** 40 (%77) · **Çözülen lab:** 45 · **Aktif güne ort.:** 1.1 lab
+**Başlangıç:** 06.10.2026 · **Gün:** 54. · **Aktif gün:** 41 (%76) · **Çözülen lab:** 46 · **Aktif güne ort.:** 1.1 lab
 
 ## 🎯 Öncelik Sırası (sahaya hazırlık)
 
@@ -28,7 +28,7 @@ Gerçek VDP/bug bounty'de **frekans × bulunabilirlik × etki**'ye göre; en ço
 
 ## 📊 Scoreboard
 
-### ✅ Toplam Çözülen Lab: **45**
+### ✅ Toplam Çözülen Lab: **46**
 
 Konu bazında **çözülen** lab sayısı (PortSwigger müfredatının tamamı; her konunun çok daha fazla lab'ı var — bu tablo "neye dokundum / ne kaldı" haritası).
 
@@ -36,7 +36,7 @@ Konu bazında **çözülen** lab sayısı (PortSwigger müfredatının tamamı; 
 | Konu | Çözülen | Durum |
 |------|:-------:|-------|
 | SQL Injection | 11 | 🔄 devam |
-| Access Control / IDOR | 8 | 🔄 devam |
+| Access Control / IDOR | 9 | 🔄 devam |
 | SSRF | 4 | 🔄 devam |
 | Authentication | 1 | 🔄 devam |
 | OS Command Injection | 1 | 🔄 devam |
@@ -154,6 +154,7 @@ Her yeni konuya geçmeden önce ilgili dosyayı bir oku, tekrar et, sonra devam 
 | 6 | Unprotected admin functionality with unpredictable URL | [06-admin-url-js-leak.md](./web-security/portswigger/access-control/06-admin-url-js-leak.md) |
 | 7 | User role controlled by request parameter | [07-role-cookie.md](./web-security/portswigger/access-control/07-role-cookie.md) |
 | 8 | User ID param + password disclosure (IDOR zinciri) | [08-user-id-param-password-disclosure.md](./web-security/portswigger/access-control/08-user-id-param-password-disclosure.md) |
+| 9 | URL-based access control circumvented (X-Original-URL bypass) `Practitioner` | [09-url-based-access-control-circumvented.md](./web-security/portswigger/access-control/09-url-based-access-control-circumvented.md) |
 
 ### Cross-Site Scripting (XSS)
 

@@ -49,3 +49,4 @@
 | 43 | 21.11.2026 | PortSwigger | Business Logic | High-level logic vulnerability (negatif quantity) | Apprentice |
 | 44 | 24.11.2026 | PortSwigger | Business Logic | Low-level logic flaw (integer overflow) | **Practitioner** |
 | 45 | 26.11.2026 | PortSwigger | Business Logic | Inconsistent security controls | **Practitioner** |
+| 46 | 28.11.2026 | PortSwigger | Access Control | URL-based access control can be circumvented | **Practitioner** |
