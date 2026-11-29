@@ -39,3 +39,52 @@ Disclosure) → `/administrator-panel` → access control yok → carlos silindi
 zincirlendi:** Info Disclosure kapıyı buldurdu, Broken Access Control içeri soktu.
 
 **Günün dersi:** Gerçek saldırı tek zafiyet değil, **zincirdir.** Recon (sızıntı) → erişim (yetki açığı) → impact.
+
+---
+
+## #2 — A03: Injection — 29.11.2026
+
+**Çocuğa anlatır gibi:** Lokantada garson. Garsona "menüden 3 numara" dersin (veri), o mutfağa
+iletir. Ama garson o kadar saf ki, "3 numara, bir de kasayı aç" dersen — ikisini de talimat
+sanıp mutfağa iletir. Injection = sistemin, **girdinin veri mi yoksa komut mu** olduğunu ayırt
+edememesi. Girdi, bir **yorumlayıcıya** (interpreter) komut diye sızar.
+
+**Tek cümlelik tanım:** *Doğrulanmamış girdi, bir interpreter tarafından **kod/komut** olarak
+yorumlanıyor.* Değişen tek şey **sink** (girdinin düştüğü yorumlayıcı):
+
+| Sink (yorumlayıcı) | Zafiyet |
+|--------------------|---------|
+| SQL sorgusu | SQL Injection |
+| HTML/JS (tarayıcı) | XSS (OWASP 2021'de artık A03'ün parçası) |
+| İşletim sistemi shell | OS Command Injection |
+| Template engine | **SSTI** (bugünkü lab) |
+| XML parser | XXE |
+| LDAP / NoSQL / ORM | LDAP / NoSQL injection |
+
+**Önemli (OWASP 2021 değişikliği):** **XSS artık ayrı kategori değil, A03 Injection'ın içinde.**
+Mantıken doğru: XSS de "girdi, veri sanılırken kod (JS) olarak çalışıyor" — sadece sink tarayıcı.
+
+**Neden Top 10'da (eskiden #1, şimdi #3):** her uygulama girdi alır ve bir interpreter'a geçirir;
+yanlış yapmak kolay, impact ağır (veri sızıntısı → RCE). Parameterized query kültürü yaygınlaştıkça
+sıralaması düştü ama hâlâ çok yaygın.
+
+**PortSwigger haritası:** SQL Injection (11) · XSS (11) · OS Command Injection (1) · SSTI (1) —
+hepsi A03. Yani şu ana dek çözdüğüm lab'ların büyük kısmı bu aileden.
+
+**Remediation çerçevesi — tek birleştirici ilke: KODU VERİDEN AYIR.**
+1. **Parameterization / prepared statements** (SQLi): girdi asla sorgu *stringine* yapışmaz,
+   ayrı parametre olarak gider.
+2. **Context-aware output encoding** (XSS): girdi hangi bağlamda basılıyorsa (HTML/attr/JS) ona
+   göre kaçışla.
+3. **Şablona girdiyi string değil değişken olarak geçir** (SSTI) + logicless template / sandbox.
+4. **Shell'i es geç** (Command Injection): kabuk yerine parametreli API çağır (`execve` argüman
+   dizisi, kabuk string'i değil).
+5. **Allow-list doğrulama** her yerde bir katman — ama tek başına yeterli değil (defans-in-depth).
+
+**Pekiştirme lab'ı:** SSTI #1 *Basic server-side template injection* (YENİ injection türü).
+Injection noktası görünür `productId` değil, **stokta olmayan ürünün mesaj parametresiydi** →
+fingerprint `<%= 7*7 %>`=49 (ERB/Ruby) → `<%= system("rm morale.txt") %>` = **RCE.**
+
+**Günün dersi:** "200 teknik" yok, **tek fikir** var: *girdi ile kod birbirine karışırsa her şey
+patlar.* SQLi, XSS, Command Injection, SSTI — hepsi aynı cümlenin farklı sink'leri. Savunma da tek:
+**kodu veriden ayır.** Bir aileyi anlayınca, yeni bir türü (SSTI) ilk kez görüp çözdüm — çerçeve işe yaradı.

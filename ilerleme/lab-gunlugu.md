@@ -50,3 +50,4 @@
 | 44 | 24.11.2026 | PortSwigger | Business Logic | Low-level logic flaw (integer overflow) | **Practitioner** |
 | 45 | 26.11.2026 | PortSwigger | Business Logic | Inconsistent security controls | **Practitioner** |
 | 46 | 28.11.2026 | PortSwigger | Access Control | URL-based access control can be circumvented | **Practitioner** |
+| 47 | 29.11.2026 | PortSwigger | SSTI | Basic server-side template injection (ERB fingerprint `<%= 7*7 %>`=49 → `system()` RCE) | **Practitioner** |

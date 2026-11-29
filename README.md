@@ -12,7 +12,7 @@
 
 > Commit geçmişinden üretilen anlık aktivite haritası (periyodik tazelenir).
 
-**Başlangıç:** 06.10.2026 · **Gün:** 54. · **Aktif gün:** 41 (%76) · **Çözülen lab:** 46 · **Aktif güne ort.:** 1.1 lab
+**Başlangıç:** 06.10.2026 · **Gün:** 55. · **Aktif gün:** 42 (%76) · **Çözülen lab:** 47 · **Aktif güne ort.:** 1.1 lab
 
 ## 🎯 Öncelik Sırası (sahaya hazırlık)
 
@@ -28,7 +28,7 @@ Gerçek VDP/bug bounty'de **frekans × bulunabilirlik × etki**'ye göre; en ço
 
 ## 📊 Scoreboard
 
-### ✅ Toplam Çözülen Lab: **46**
+### ✅ Toplam Çözülen Lab: **47**
 
 Konu bazında **çözülen** lab sayısı (PortSwigger müfredatının tamamı; her konunun çok daha fazla lab'ı var — bu tablo "neye dokundum / ne kaldı" haritası).
 
@@ -61,6 +61,7 @@ Konu bazında **çözülen** lab sayısı (PortSwigger müfredatının tamamı; 
 **🧩 İleri seviye**
 | Konu | Çözülen | Durum |
 |------|:-------:|-------|
+| SSTI | 1 | 🔄 devam |
 | JWT | 0 | ⏳ sırada |
 | OAuth | 0 | ⏳ sırada |
 | Insecure Deserialization | 0 | ⏳ sırada |
@@ -71,7 +72,7 @@ Konu bazında **çözülen** lab sayısı (PortSwigger müfredatının tamamı; 
 | GraphQL | 0 | ⏳ sırada |
 | Web LLM Attacks | 0 | ⏳ sırada |
 
-> ~25 konudan **6'sı başladı.** Hem genişlik hem derinlik önde — 35. gün için sağlam bir başlangıç, "bitmek üzere" değil.
+> ~25 konudan **7'si başladı.** Hem genişlik hem derinlik önde — 35. gün için sağlam bir başlangıç, "bitmek üzere" değil.
 
 ### 🧭 İlerleme
 
@@ -232,6 +233,12 @@ Her yeni konuya geçmeden önce ilgili dosyayı bir oku, tekrar et, sonra devam 
 | 2 | High-level logic vulnerability (negatif quantity + matematik) | [02-high-level-logic-vulnerability.md](./web-security/portswigger/business-logic/02-high-level-logic-vulnerability.md) |
 | 3 | Low-level logic flaw (integer overflow + Python + modüler matematik) `Practitioner` | [03-low-level-logic-flaw.md](./web-security/portswigger/business-logic/03-low-level-logic-flaw.md) |
 | 4 | Inconsistent security controls (tutarsız domain kontrolü → admin) `Practitioner` | [04-inconsistent-security-controls.md](./web-security/portswigger/business-logic/04-inconsistent-security-controls.md) |
+
+### Server-Side Template Injection (SSTI)
+
+| # | Lab | Dosya |
+|---|-----|-------|
+| 1 | Basic server-side template injection (ERB fingerprint → RCE) `Practitioner` | [01-basic-ssti.md](./web-security/portswigger/server-side-template-injection/01-basic-ssti.md) |
 
 ## 🏆 Çözülen Lab'lar
 
